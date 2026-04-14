@@ -1,37 +1,39 @@
 {
   "expo": {
-    "name": "MyApp",
+    "name": "Visitor Gatepass",
     "slug": "MyApp",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon1.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+
     "ios": {
       "supportsTablet": true
     },
+
     "android": {
-       "usesCleartextTraffic": true,
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff",
-        "permissions": [
-          "CAMERA"
-        ]
-      },
-      "edgeToEdgeEnabled": true
+      "usesCleartextTraffic": true,
+      "package": "com.madmit6.myapp",
+      "permissions": [
+        "CAMERA",
+        "INTERNET"
+      ]
     },
+
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-barcode-scanner",
-      "@react-native-community/datetimepicker"
-    ]
+
+    "extra": {
+      "eas": {
+        "projectId": "c8421d51-4fb3-45c0-8fbb-9d3b714c424c"
+      }
+    }
   }
 }

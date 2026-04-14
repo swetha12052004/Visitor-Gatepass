@@ -70,9 +70,9 @@ const [employeeSearch, setEmployeeSearch] = useState("");
       console.error("Failed to fetch departments", error.message);
     }
   };
-  const filteredEmployees = employees.filter(emp =>
-  emp.empname?.toLowerCase().includes(employeeSearch.toLowerCase())
-);
+//   const filteredEmployees = employees.filter(emp =>
+//   emp.empname?.toLowerCase().includes(employeeSearch.toLowerCase())
+// );
   fetchDepartments();
 }, []);
 
@@ -109,9 +109,7 @@ useEffect(() => {
       alert("Enter a valid 10-digit mobile number");
       return;
     }
-
     setLoading(true);
-    
     try {
       const checkResponse = await fetch(`${API_URL}/api/visitors/check/${mobile}`);
       const checkData = await checkResponse.json();
@@ -213,20 +211,28 @@ setDepartment(deptObj || null);
     }
   };
 const pickImage = async () => {
-  const permission = await ImagePicker.requestCameraPermissionsAsync();
-  if (!permission.granted) {
-    alert("Camera permission is required!");
-    return;
-  }
+  try {
+    // Request permission (this is NOT a hook - it's a regular async function)
+    const { status } = await ImagePicker.requestCameraPermissionsAsync();
+    
+    if (status !== 'granted') {
+      Alert.alert('Permission needed', 'Camera permission is required to take photos');
+      return;
+    }
 
-  const result = await ImagePicker.launchCameraAsync({
-    allowsEditing: true,
-    aspect: [3, 4],
-    quality: 0.6,
-  });
-  
-  if (!result.canceled) {
-    setPhoto(result.assets[0].uri);
+    // Launch camera
+    const result = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      aspect: [3, 4],
+      quality: 0.6,
+    });
+    
+    if (!result.canceled && result.assets && result.assets[0]) {
+      setPhoto(result.assets[0].uri);
+    }
+  } catch (error) {
+    console.error("Camera error:", error);
+    Alert.alert('Error', 'Failed to open camera: ' + error.message);
   }
 };
   // ================= Step 2 =================
